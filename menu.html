@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" contnent="width=device-width, initial-scale=1.0">
+    <title>Sunrise Coffee Roasters - Menu</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icon Section -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs">
+
+    <!-- Optomization | Resource Allocation -->
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+</head>
+<body>
+    
+<!-- Header Section | Menu Page -->
+<header>
+    <div class="header-left">
+        <div class="logo">
+            <img src="icons/coffee-cup.png" alt="Sunrise Coffee Roasters Logo" width="50" height="50">
+        </div>
+        <h1 class="brand-name">Sunrise Coffee Roasters</h1>
+    </div>
+    <div class="header-right">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <img src="icons/search.png" alt="Search Icon" class="icon">
+        <img src="icons/shopping.png" alt="Shopping Icon" class="icon">
+        <button class="btn">Contact</button>
+    </div>
+</header>
+
+<!-- Search Box (Hidden by Default) -->
+<div id="search-box" class="search-box">
+    <input type="text" id="search-input" placeholder="Search: Home, Menu, About, Contact">
+    <button id="search-btn">Go</button>
+</div>
+
+<!-- JavaScript for Search Navigation -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchIcon = document.querySelector('.header-right img[alt="Search Icon"]');
+    const searchBox = document.getElementById('search-box');
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-btn');
+
+    // Toggle visibility of search box
+    searchIcon.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) {
+            searchInput.focus();
+        }
+    });
+
+    // Handle navigation when user clicks Go
+    searchButton.addEventListener('click', () => {
+        const query = searchInput.value.toLowerCase().trim();
+
+        if (query.includes('menu')) {
+            window.location.href = 'menu.html';
+        } else if (query.includes('about')) {
+            window.location.href = 'about.html';
+        } else if (query.includes('contact')) {
+            window.location.href = 'contact.html';
+        } else if (query.includes('home') || query === '') {
+            window.location.href = 'index.html';
+        } else {
+            alert('Page not found. Try typing Home, Menu, About, or Contact.');
+        }
+    });
+
+    // Optional: close search box when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!searchBox.contains(event.target) && !searchIcon.contains(event.target)) {
+            searchBox.classList.remove('active');
+        }
+    });
+});
+</script>
+
+<!-- Hero Section -->
+<section class="menu-hero">
+    <h2>Our Signature Menu</h2>
+    <p>Handcrafted with care — enjoy the perfect roast every time.</p>
+</section>
+
+<!-- Menu Grid Section -->
+<section class="menu-section">
+    <h2>The Sunrise Coffee</h2>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="Coffee/Sunrise Roast.png" alt="Sunrise Roast">
+            <h3>Sunrise Roast</h3>
+            <p class="price">$3.25</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Coffee/Sunrise Espresso.png" alt="Sunrise Espresso">
+            <h3>Sunrise Espresso</h3>
+            <p class="price">$3.50</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Coffee/Sunrise Cappuchino.png" alt="Sunrise Cappuccino">
+            <h3>Sunrise Cappuccino</h3>
+            <p class="price">$4.00</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Coffee/Sunrise Cold Brew.png" alt="Sunrise Cold Brew">
+            <h3>Sunrise Cold Brew</h3>
+            <p class="price">$3.50</p>
+        </div>
+    </div>
+</section>
+
+<!-- Tea Section -->
+<section class="menu-teas">
+    <h2>The Sunrise Tea</h2>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="Tea/Earl Gray.png" alt="Earl Grey Tea">
+            <h3>Earl Grey</h3>
+            <p class="price">$3.00</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Tea/Green Tea.png" alt="Green Tea">
+            <h3>Green Tea</h3>
+            <p class="price">$3.00</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Tea/Chamomile Tea.png" alt="Chamomile Tea">
+            <h3>Chamomile Tea</h3>
+            <p class="price">$3.25</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Tea/Matcha Latte.png" alt="Matcha Latte">
+            <h3>Matcha Latte</h3>
+            <p class="price">$3.50</p>
+        </div>
+    </div>
+</section>
+
+<!-- Pastries Section -->
+<section class="menu-pastries">
+    <h2>The Sunrise Bakery</h2>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="Pastry/Butter Croissant.png" alt="Butter Croissant">
+            <h3>Butter Croissant</h3>
+            <p class="price">$2.50</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Pastry/Blueberry Muffin.png" alt="Blueberry Muffin">
+            <h3>Blueberry Muffin</h3>
+            <p class="price">$3.00</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Pastry/Cinnamon Roll.png" alt="Cinnamon Roll">
+            <h3>Cinnamon Roll</h3>
+            <p class="price">$2.25</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="Pastry/Chocolate Chip.png" alt="Chocolate Chip Cookie">
+            <h3>CC Cookie</h3>
+            <p class="price">$1.25</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Section-->
+<footer>
+    <p>&copy; 2025 Sunrise Coffee Roasters</p>
+</footer>
+</body>
+</html>

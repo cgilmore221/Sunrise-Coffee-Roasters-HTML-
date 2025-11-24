@@ -1,0 +1,170 @@
+<!-- HTML Compatibility -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Sunrise Coffee Roasters - Contact</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icon Section -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs">
+
+    <!-- Optomization | Resource Allocation -->
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">   
+</head>
+
+<script>
+        
+        //From Validation
+        function validateForm(event) {
+            event.preventDefault();
+
+            //Feild Values
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            //Missing Field Inputs
+            if (name === "") {
+                alret("Name Required")
+                return false;
+            }
+
+            if (email === "") {
+                alert("Email Required")
+                return false;
+            }
+
+            if (phone === "") {
+                alert("Phone Required")
+                return false;
+            }
+
+            if (message === "") {
+                alert("Message Required");
+                return false;
+            }
+
+            //Redirect
+            window.location.href = "thankyou.html";
+            return true;
+        }
+    </script>
+
+<body>
+
+<!-- Background Video -->
+ <video autoplay muted loop playsinline id="contact-bg-video">
+    <source src="video/Coffee Mixing.mp4" type="video/mp4">
+    Your broswer does not support the video tag.
+ </video>
+
+<!-- Search Box (Hidden by Default) -->
+<div id="search-box" class="search-box">
+    <input type="text" id="search-input" placeholder="Search: Home, Menu, About, Contact">
+    <button id="search-btn">Go</button>
+</div>
+
+<!-- Header Section -->
+<header>
+    <div class="header-left">
+        <div class="logo">
+            <img src="icons/coffee-cup.png" alt="Sunrise Coffee Roasters Logo" width="50" height="50">
+        </div>
+        <h1 class="brand-name">Sunrise Coffee Roasters</h1>
+    </div>
+    <div class="header-right">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <img src="icons/search.png" alt="Search Icon" class="icon">
+        <img src="icons/shopping.png" alt="Shopping Icon" class="icon">
+        <button class="btn">Contact</button>
+    </div>
+</header>
+
+<!-- JavaScript for Search Navigation -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchIcon = document.querySelector('.header-right img[alt="Search Icon"]');
+    const searchBox = document.getElementById('search-box');
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-btn');
+
+    // Toggle visibility of search box
+    searchIcon.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) {
+            searchInput.focus();
+        }
+    });
+
+    // Handle navigation when user clicks Go
+    searchButton.addEventListener('click', () => {
+        const query = searchInput.value.toLowerCase().trim();
+
+        if (query.includes('menu')) {
+            window.location.href = 'menu.html';
+        } else if (query.includes('about')) {
+            window.location.href = 'about.html';
+        } else if (query.includes('contact')) {
+            window.location.href = 'contact.html';
+        } else if (query.includes('home') || query === '') {
+            window.location.href = 'index.html';
+        } else {
+            alert('Page not found. Try typing Home, Menu, About, or Contact.');
+        }
+    });
+
+    // Optional: close search box when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!searchBox.contains(event.target) && !searchIcon.contains(event.target)) {
+            searchBox.classList.remove('active');
+        }
+    });
+});
+</script>
+
+<main class="contact-page">
+<section>
+        <h2 class="center-text">We would love to hear from you!</h2>
+        <form onsubmit="validateForm(event)" class="contact-form">
+            
+            <!-- Section: Name -->
+             <label for="name">* Name:</label>
+             <input type="name" id="name" name="name" required>
+             
+             <!-- Section: Email -->
+              <label for="email">* Email:</label>
+              <input type="email" id="email" name="email" required>
+              
+              <!-- Section: Phone-->
+               <label for="phone">* Phone:</label>
+               <input type="phone" id="phone" name="phone" required>
+            
+               <!-- Section: Message-->
+                <label for="message">* Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            
+                <!-- Section: Buttons-->
+                 <div class="form-buttons">
+                    <input type="submit" value="Submit">
+                    <input type="reset" valuie="Reset">
+                 </div>
+        </form>
+    </section>
+</main>
+
+<!-- Footer Section-->
+<footer>
+    <p>&copy; 2025 Sunrise Coffee Roasters</p>
+</footer>
+</body>
+</html>

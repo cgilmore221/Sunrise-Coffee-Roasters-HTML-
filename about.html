@@ -1,0 +1,130 @@
+<!-- HTML Compatibility -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Sunrise Coffee Roasters - About</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon Section -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs">
+
+    <!-- Optomization | Resource Allocation -->
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">  
+</head>
+<body>
+
+<!-- Header Section -->
+<header>
+    <div class="header-left">
+        <div class="logo">
+            <img src="icons/coffee-cup.png" alt="Sunrise Coffee Roasters Logo" width="50" height="50">
+        </div>
+        <h1 class="brand-name">Sunrise Coffee Roasters</h1>
+    </div>
+    <div class="header-right">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <img src="icons/search.png" alt="Search Icon" class="icon">
+        <img src="icons/shopping.png" alt="Shopping Icon" class="icon">
+        <button class="btn">Contact</button>
+    </div>
+</header>
+
+<!-- Search Box (Hidden by Default) -->
+<div id="search-box" class="search-box">
+    <input type="text" id="search-input" placeholder="Search: Home, Menu, About, Contact">
+    <button id="search-btn">Go</button>
+</div>
+
+<!-- JavaScript for Search Navigation -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchIcon = document.querySelector('.header-right img[alt="Search Icon"]');
+    const searchBox = document.getElementById('search-box');
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-btn');
+
+    // Toggle visibility of search box
+    searchIcon.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) {
+            searchInput.focus();
+        }
+    });
+
+    // Handle navigation when user clicks Go
+    searchButton.addEventListener('click', () => {
+        const query = searchInput.value.toLowerCase().trim();
+
+        if (query.includes('menu')) {
+            window.location.href = 'menu.html';
+        } else if (query.includes('about')) {
+            window.location.href = 'about.html';
+        } else if (query.includes('contact')) {
+            window.location.href = 'contact.html';
+        } else if (query.includes('home') || query === '') {
+            window.location.href = 'index.html';
+        } else {
+            alert('Page not found. Try typing Home, Menu, About, or Contact.');
+        }
+    });
+
+    // Optional: close search box when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!searchBox.contains(event.target) && !searchIcon.contains(event.target)) {
+            searchBox.classList.remove('active');
+        }
+    });
+});
+</script>
+
+<!-- Hero Section -->
+<section class="about-hero">
+    <div class="hero-content">
+        <h2>Our Story</h2>
+        <p>Every sunrise brings a new opportunity — and a fresh cup of coffee worth waking up for. At Sunrise Coffee Roasters, we are passionate about bringing handcrafted, locally roasted coffee to our neighborhood with warmth, quality, and care.</p>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="about-section">
+    <h2>Our Mission</h2>
+    <p>We believe coffee is more than a drink — it is a community. Our mission is to roast ethically sourced beans, create a welcoming environment, and serve every guest with a smile. Whether you're here for your morning espresso or an afternoon chat, you are part of the Sunrise family.</p>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+    <h2>Meet the Team</h2>
+    <div class="team-container">
+        <div class="team-member">
+            <img src="Exmployees/Richard Lawson.png" alt="Richard Lawson">
+            <h3>Richard L.</h3>
+            <p>Founder & Head Roaster</p>
+        </div>
+        <div class="team-member">
+            <img src="Exmployees/Laura Mitchell.png" alt="Laura Mitchell">
+            <h3>Laura M.</h3>
+            <p>Operations Manager</p>
+        </div>
+        <div class="team-member">
+            <img src="Exmployees/Chloe Summers.png" alt="Chloe Summers">
+            <h3>Chloe S.</h3>
+            <p>Lead Barista</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Sunrise Coffee Roasters</p>
+</footer>
+
+</body>
+</html>

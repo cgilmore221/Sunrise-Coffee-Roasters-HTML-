@@ -1,0 +1,173 @@
+<!-- HTML Compatibility -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Sunrise Coffee Roasters - Home</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icon Section -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs">
+
+    <!-- Optomization | Resource Allocation -->
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">    
+</head>
+<body>
+
+<!-- Header Section -->
+<header>
+    <div class="header-left">
+        <div class="logo">
+            <img src="icons/coffee-cup.png" alt="Sunrise Coffee Roasters Logo" width="50" height="50">
+        </div>
+        <h1 class="brand-name">Sunrise Coffee Roasters</h1>
+    </div>
+    <div class="header-right">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <img src="icons/search.png" alt="Search Icon" class="icon">
+        <img src="icons/shopping.png" alt="Shopping Icon" class="icon">
+        <button class="btn">Contact</button>
+    </div>
+</header>
+
+<!-- Search Box (Hidden by Default) -->
+<div id="search-box" class="search-box">
+    <input type="text" id="search-input" placeholder="Search: Home, Menu, About, Contact">
+    <button id="search-btn">Go</button>
+</div>
+
+<!-- JavaScript for Search Navigation -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchIcon = document.querySelector('.header-right img[alt="Search Icon"]');
+    const searchBox = document.getElementById('search-box');
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-btn');
+
+    // Toggle visibility of search box
+    searchIcon.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) {
+            searchInput.focus();
+        }
+    });
+
+    // Handle navigation when user clicks Go
+    searchButton.addEventListener('click', () => {
+        const query = searchInput.value.toLowerCase().trim();
+
+        if (query.includes('menu')) {
+            window.location.href = 'menu.html';
+        } else if (query.includes('about')) {
+            window.location.href = 'about.html';
+        } else if (query.includes('contact')) {
+            window.location.href = 'contact.html';
+        } else if (query.includes('home') || query === '') {
+            window.location.href = 'index.html';
+        } else {
+            alert('Page not found. Try typing Home, Menu, About, or Contact.');
+        }
+    });
+
+    // Optional: close search box when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!searchBox.contains(event.target) && !searchIcon.contains(event.target)) {
+            searchBox.classList.remove('active');
+        }
+    });
+});
+</script>
+
+<!-- Hero Section -->
+<section class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="video/Coffee Make.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="hero-text">
+        <h1>Coffee Every Morning</h1>
+        <h2>Makes Great Mornings</h2>
+        <div class="hero-buttons">
+            <a href="menu.html" class="btn">Order Ahead</a>
+            <a href="about.html" class="btn btn-outline">About Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- What's Served Section-->
+<section class="served">
+    <h2>What's Served</h2>
+    <div class="coffee-grid">
+        <div class="coffee-card">
+            <img src="Coffee/Sunrise Roast.png" alt="Sunrise Roast">
+            <div class="text-box">
+            <p>Sunrise Roast</p>
+        </div>
+        </div>
+        <div class="coffee-card">
+            <img src="Coffee/Sunrise Espresso.png" alt="Sunrise Esspresso">
+            <div class="text-box">
+            <p>Sunrise Esspresso</p>
+        </div>
+        </div>
+        <div class="coffee-card">
+            <img src="Coffee/Sunrise Cappuchino.png" alt="Sunrise Cappucino">
+            <div class="text-box">
+            <p>Sunrise Cappucino</p>
+        </div>
+        </div>
+        <div class="coffee-card">
+            <img src="Coffee/Sunrise Cold Brew.png" alt="Sunrise Cold Brew">
+            <div class="text-box">
+            <p>Sunrise Cold Brew</p>
+        </div>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Testimonials Section-->
+ <section class="testimonials">
+    <h2>Customer Testimonials</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <img src="Testimonials/Emily Carter.png" alt="Emily Carter">
+            <div class="text-box">
+            <p>"Best coffee I have ever had!"</p>
+        </div>
+        </div>
+        <div class="testimonial-card">
+            <img src="Testimonials/Marcus Bennett.png" alt="Markus Benette">
+            <div class="text-box">
+            <p>"I stop by every morning."</p>
+        </div>
+        </div>
+        <div class="testimonial-card">
+            <img src="Testimonials/Liam Parker.png" alt="Liam Parker">
+            <div class="text-box">
+            <p>"The cold brew is refreshing."</p>
+        </div>
+        </div>
+        <div class="testimonial-card">
+            <img src="Testimonials/Sophie Kim.png" alt="Sophie Kim">
+            <div class="text-box">
+            <p>"Super friendly service!"</p>
+        </div>
+        </div>
+    </div>
+ </section>
+
+ <!-- Footer Section-->
+  <footer>
+    <p>&copy; 2025 Sunrise Coffee Roasters</p>
+  </footer>
+</body>
+</html>
